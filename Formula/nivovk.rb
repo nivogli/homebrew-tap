@@ -9,6 +9,8 @@ class Nivovk < Formula
   depends_on macos: :tahoe # Metal 4
   depends_on "osslsigncode" # signs the DLSS NGX stand-in locally, per Mac
 
+  preserve_rpath # keeps the @rpath install names the runtime libraries were tested with
+
   # KosmicKrisp Vulkan driver + Open NivoANE runtime, built by scripts/build_runtime.sh.
   resource "runtime" do
     url "https://github.com/nivogli/nivovk/releases/download/v0.1.0/nivovk-runtime-0.1.0.tar.gz"
@@ -22,6 +24,12 @@ class Nivovk < Formula
 
   def install
     system "make", "PREFIX=#{prefix}", "install"
+
+    # v0.1.0's prebuilt Vulkan layer has a bare install name and no header padding, so Homebrew
+    # cannot rewrite it to an opt path. An @rpath ID fits, and preserve_rpath keeps it.
+    layer = share/"nivovk/dlss/nvlayer/libVkLayer_enshrouded_nvidia_id.dylib"
+    MachO::Tools.change_dylib_id(layer.to_s, "@rpath/#{layer.basename}")
+    system "codesign", "--force", "--sign", "-", layer
 
     (share/"nivovk/runtime").install resource("runtime")
     (share/"nivovk/models/open-nivoane-v1").install resource("open-nivoane-v1")
