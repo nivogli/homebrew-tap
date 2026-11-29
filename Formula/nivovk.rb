@@ -12,7 +12,7 @@ class Nivovk < Formula
   # KosmicKrisp Vulkan driver + Open NivoANE runtime, built by scripts/build_runtime.sh.
   resource "runtime" do
     url "https://github.com/nivogli/nivovk/releases/download/v0.1.0/nivovk-runtime-0.1.0.tar.gz"
-    sha256 "8161818f4d68d383261ad2c74162cbd0432b190f25dd51ce0133b8b38a929d23"
+    sha256 "d9a2150bd61b3fb151ab4948a2de80bf434e8c165f0cd1f618e70b210074564c"
   end
 
   resource "open-nivoane-v1" do
