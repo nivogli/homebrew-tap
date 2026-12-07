@@ -1,8 +1,8 @@
 class Nivovk < Formula
   desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "8f76d7b51450da2eb17143da280d1b293b0b0b0b57157186f88e59674fcb232a"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "93f173442db9db9f26a1a09246b6ec1a9174b493ec3c8fcc1651874da03b5123"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -13,8 +13,8 @@ class Nivovk < Formula
 
   # KosmicKrisp Vulkan driver + Open NivoANE runtime, built by scripts/build_runtime.sh.
   resource "runtime" do
-    url "https://github.com/nivogli/nivovk/releases/download/v0.1.0/nivovk-runtime-0.1.0.tar.gz"
-    sha256 "d9a2150bd61b3fb151ab4948a2de80bf434e8c165f0cd1f618e70b210074564c"
+    url "https://github.com/nivogli/nivovk/releases/download/v0.2.0/nivovk-runtime-0.2.0.tar.gz"
+    sha256 "937381e2dc3f2c7327800496302da8d2f1c1294e13b045a624ab5583dcc763a9"
   end
 
   resource "open-nivoane-v1" do
@@ -42,6 +42,11 @@ class Nivovk < Formula
       release, checked against a pinned SHA-256. `nivovk doctor` shows what
       was found.
 
+      Optional: MAKO FG by Eugenio Segala (2x/4x SDR & HDR10 frame generation).
+      Click "Get MAKO…" in the launcher or run `nivovk get-mako` to download
+      the unmodified Apple Silicon runtime under MAKO FG's non-commercial terms
+      (not covered by Apache-2.0). Run `nivovk remove-mako` to uninstall it.
+
       Optional: FSR 4.1.2. Click "Get FSR 4…" in the launcher or run
       `nivovk get-fsr4`. Its kernels are built on your Mac, which needs Xcode
       (not just the Command Line Tools) plus its Metal Toolchain:
@@ -51,6 +56,6 @@ class Nivovk < Formula
   end
 
   test do
-    assert_match "nivovk 0.1.0", shell_output("#{bin}/nivovk --version")
+    assert_match "nivovk 0.2.0", shell_output("#{bin}/nivovk --version")
   end
 end
