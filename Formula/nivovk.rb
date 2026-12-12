@@ -1,8 +1,8 @@
 class Nivovk < Formula
   desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "93f173442db9db9f26a1a09246b6ec1a9174b493ec3c8fcc1651874da03b5123"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "c82c54a2cd5f34b40bd02019ee7abfd42047ca5861e76a3609af886294a74395"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -13,8 +13,8 @@ class Nivovk < Formula
 
   # KosmicKrisp Vulkan driver + Open NivoANE runtime, built by scripts/build_runtime.sh.
   resource "runtime" do
-    url "https://github.com/nivogli/nivovk/releases/download/v0.2.0/nivovk-runtime-0.2.0.tar.gz"
-    sha256 "937381e2dc3f2c7327800496302da8d2f1c1294e13b045a624ab5583dcc763a9"
+    url "https://github.com/nivogli/nivovk/releases/download/v0.3.0/nivovk-runtime-0.3.0.tar.gz"
+    sha256 "c875b0ab268d01af39243a977852f6027c3f94f1f43e91a69315a0bf98e0e07f"
   end
 
   resource "open-nivoane-v1" do
@@ -38,9 +38,14 @@ class Nivovk < Formula
   def caveats
     <<~EOS
       Run `nivovk setup` once. It creates ~/Library/Application Support/NivoVK
-      and downloads Mach9 Wine v0.4.0 (about 130 MB) from Mach9's own GitHub
-      release, checked against a pinned SHA-256. `nivovk doctor` shows what
-      was found.
+      and downloads Mach9 Wine (v0.7.0 on macOS 27+, v0.4.0 on macOS 26) from
+      Mach9's own GitHub release, checked against a pinned SHA-256.
+      `nivovk doctor` shows what was found.
+
+      Optional: Apple GPTK 4 (BYO DMG). Click "GPTK 4…" in the launcher or run
+      `nivovk import-gptk4 /path/to/Game_Porting_Toolkit_4.0_beta_4.dmg` to
+      import your own Apple-downloaded GPTK 4 DMG locally (unlocks D3DMetal 4
+      and CrossArchitecture; zero Apple binaries are shipped by NivoVK).
 
       Optional: MAKO FG by Eugenio Segala (2x/4x SDR & HDR10 frame generation).
       Click "Get MAKO…" in the launcher or run `nivovk get-mako` to download
@@ -56,6 +61,6 @@ class Nivovk < Formula
   end
 
   test do
-    assert_match "nivovk 0.2.0", shell_output("#{bin}/nivovk --version")
+    assert_match "nivovk 0.3.0", shell_output("#{bin}/nivovk --version")
   end
 end
