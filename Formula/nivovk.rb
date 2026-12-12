@@ -1,8 +1,8 @@
 class Nivovk < Formula
   desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "c82c54a2cd5f34b40bd02019ee7abfd42047ca5861e76a3609af886294a74395"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "224ce58429063044506e9f67ce7656fa10509085db98f66ebfbbc13084a20a9d"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -61,6 +61,6 @@ class Nivovk < Formula
   end
 
   test do
-    assert_match "nivovk 0.3.0", shell_output("#{bin}/nivovk --version")
+    assert_match "nivovk 0.3.1", shell_output("#{bin}/nivovk --version")
   end
 end
