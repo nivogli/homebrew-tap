@@ -1,8 +1,8 @@
 class Nivovk < Formula
   desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "471460b8c9824ef9a309a1795df1adabb2c54eff2d5d4bfa071a679603c8455c"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.4.0.tar.gz"
+  sha256 "3658017fdab0ac7618d82c52c4ae7246f006817f9a46b279eefba45b527a1369"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -13,8 +13,8 @@ class Nivovk < Formula
 
   # KosmicKrisp Vulkan driver + Open NivoANE runtime, built by scripts/build_runtime.sh.
   resource "runtime" do
-    url "https://github.com/nivogli/nivovk/releases/download/v0.3.0/nivovk-runtime-0.3.0.tar.gz"
-    sha256 "c875b0ab268d01af39243a977852f6027c3f94f1f43e91a69315a0bf98e0e07f"
+    url "https://github.com/nivogli/nivovk/releases/download/v0.4.0/nivovk-runtime-0.4.0.tar.gz"
+    sha256 "1539ac98ad931869ff8ffee96fee1cfe2cf0095226d614593ff14a2c8ea70a4b"
   end
 
   resource "open-nivoane-v1" do
@@ -38,29 +38,28 @@ class Nivovk < Formula
   def caveats
     <<~EOS
       Run `nivovk setup` once. It creates ~/Library/Application Support/NivoVK
-      and downloads Mach9 Wine (v0.7.0 on macOS 27+, v0.4.0 on macOS 26) from
+      and downloads Mach9 Wine (v0.8.0 on macOS 27+, v0.4.0 on macOS 26) from
       Mach9's own GitHub release, checked against a pinned SHA-256.
-      `nivovk doctor` shows what was found.
+      `nivovk doctor` shows what was found. If you updated from an older
+      version, the launcher offers the new Mach9 Wine.
 
-      Optional: Apple GPTK 4 (BYO DMG). Click "GPTK 4…" in the launcher or run
-      `nivovk import-gptk4 /path/to/Game_Porting_Toolkit_4.0_beta_4.dmg` to
-      import your own Apple-downloaded GPTK 4 DMG locally (unlocks D3DMetal 4
-      and CrossArchitecture; zero Apple binaries are shipped by NivoVK).
+      Optional add-ons, in the launcher under Settings > Add-ons:
 
-      Optional: MAKO FG by Eugenio Segala (2x/4x SDR & HDR10 frame generation).
-      Click "Get MAKO…" in the launcher or run `nivovk get-mako` to download
-      the unmodified Apple Silicon runtime under MAKO FG's non-commercial terms
-      (not covered by Apache-2.0). Run `nivovk remove-mako` to uninstall it.
+      FSR 4.1.2 (or `nivovk get-fsr4`): prebuilt runtime from omniscale's
+      GitHub release. Xcode is no longer needed.
 
-      Optional: FSR 4.1.2. Click "Get FSR 4…" in the launcher or run
-      `nivovk get-fsr4`. Its kernels are built on your Mac, which needs Xcode
-      (not just the Command Line Tools) plus its Metal Toolchain:
-        xcodebuild -downloadComponent MetalToolchain
-      Xcode also provides the Python 3 that FSR 4 uses.
+      MAKO FG by Eugenio Segala (or `nivovk get-mako`): 2x/4x frame generation
+      for SDR and HDR10, the unmodified Apple Silicon runtime under MAKO FG's
+      non-commercial terms (not covered by Apache-2.0). `nivovk remove-mako`
+      uninstalls it.
+
+      Apple Game Porting Toolkit 4 (or `nivovk import-gptk4 <dmg>`): imports
+      the disk image you downloaded from Apple. Adds D3DMetal 4 and
+      CrossArchitecture. NivoVK ships no Apple binaries.
     EOS
   end
 
   test do
-    assert_match "nivovk 0.3.1", shell_output("#{bin}/nivovk --version")
+    assert_match "nivovk #{version}", shell_output("#{bin}/nivovk --version")
   end
 end
