@@ -1,8 +1,8 @@
 class Nivovk < Formula
   desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.4.5.tar.gz"
-  sha256 "2457b141c07e154144f770eb71545862e65e7c376b4dc410cd37a1395732e611"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.4.6.tar.gz"
+  sha256 "c5b1ca97b1ad50f842ded69dde7e93584f67bc3c12a9c57d6771cbff36b3206c"
   license "Apache-2.0"
 
   depends_on arch: :arm64
