@@ -1,8 +1,8 @@
 class Nivovk < Formula
-  desc "Vulkan gaming launcher and live control panel for Apple Silicon (Metal 4)"
+  desc "Launcher and live control panel for Windows games on Apple Silicon (Metal 4)"
   homepage "https://github.com/nivogli/nivovk"
-  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "9ef83b10f3059721f02e59a30291e60027f71510794854e1d6caff619cc078c6"
+  url "https://github.com/nivogli/nivovk/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "817732a8a20bea7c6b77bbf82508dd0b7c06f56ab19199be690a88c20e50ee57"
   license "Apache-2.0"
 
   depends_on arch: :arm64
@@ -13,8 +13,8 @@ class Nivovk < Formula
 
   # KosmicKrisp Vulkan driver + Open NivoANE runtime + Wine parts, built by scripts/build_runtime.sh.
   resource "runtime" do
-    url "https://github.com/nivogli/nivovk/releases/download/v0.5.0/nivovk-runtime-0.5.0.tar.gz"
-    sha256 "a93e682d574ee9928537f5da07bad5d5f5a8691cf1b2a703097b2b98ba8728e6"
+    url "https://github.com/nivogli/nivovk/releases/download/v0.5.1/nivovk-runtime-0.5.1.tar.gz"
+    sha256 "5b3cf5bafb8ab9e8e75038c0038a2955035c8afa56ca96724af05610bc24c570"
   end
 
   resource "open-nivoane-v1" do
